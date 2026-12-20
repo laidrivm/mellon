@@ -1,0 +1,56 @@
+version: 2
+
+# Dependabot, not Renovate: it is first-party, so no third-party GitHub App
+# gets write access to this repository. Mirrors laidrivm/dota2's config.
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # Match bunfig.toml minimumReleaseAge (3 days): let poisoned releases
+    # be caught and unpublished before an update PR adopts them.
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "bun"
+    directories: ["/", "/email-service"]
+    # Raise the exact pin to the new version (bunfig.toml exact = true).
+    versioning-strategy: "increase"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 3
+    # .github/workflows/harness-bump.yml moves this pin after verifying it.
+    ignore:
+      - dependency-name: "harness"
+    groups:
+      dependencies:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "docker"
+    directories: ["/", "/email-service"]
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 3
+    groups:
+      images:
+        patterns: ["*"]
+
+  # `docker` does not read compose files; this entry does.
+  - package-ecosystem: "docker-compose"
+    directories: ["/", "/deploy"]
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 3
+    groups:
+      images:
+        patterns: ["*"]
