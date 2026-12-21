@@ -22,7 +22,8 @@
     "docker:run": "docker-compose up -d --build",
     "docker:stop": "docker compose down",
     "docker:couch": "docker compose run --rm couchdb-init",
-    "harness:check": "bun node_modules/harness/bun/check.ts"
+    "harness:check": "bun node_modules/harness/bun/check.ts",
+    "deps": "bun install --frozen-lockfile"
   },
   "simple-git-hooks": {
     "pre-commit": "bun biome check --staged --write --no-errors-on-unmatched && bun run test",
@@ -30,7 +31,7 @@
   },
   "dependencies": {
     "bun-plugin-tailwind": "0.0.15",
-    "harness": "github:laidrivm/harness#fa6f4bf971e74e0cb11948e2b891df91948b3e70",
+    "harness": "github:laidrivm/harness#022196a8c8e2cd05536463f0b878191f6653f5d6",
     "nano": "10.1.4",
     "normalize.css": "8.0.1",
     "pouchdb-browser": "9.0.0",

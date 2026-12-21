@@ -26,6 +26,12 @@
       "Bash(bun pm pkg *)",
       "Bash(bun pm version *)",
       "Bash(bun pm trust *)",
+      "Bash(gh run rerun *)",
+      "Bash(gh run * rerun *)",
+      "Bash(gh run cancel *)",
+      "Bash(gh run * cancel *)",
+      "Bash(gh run delete *)",
+      "Bash(gh run * delete *)",
       "Edit(bunfig.toml)",
       "mcp__*__send_message",
       "mcp__*__reply",
@@ -102,7 +108,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "g=\"$CLAUDE_PROJECT_DIR/node_modules/harness/bun/command-guard.ts\"; if [ -f \"$g\" ]; then bun \"$g\" || exit 2; exit 0; fi; bun -e 'const c = JSON.parse(await Bun.stdin.text()).tool_input?.command ?? \"\"; if (/^bun (install|i)( --frozen-lockfile)?$/.test(c.trim())) process.exit(0); console.error(\"The harness is not installed: run bun install first.\"); process.exit(2)' || exit 2 # harness-managed"
+            "command": "g=\"$CLAUDE_PROJECT_DIR/node_modules/harness/bun/command-guard.ts\"; if [ -f \"$g\" ]; then bun \"$g\" || exit 2; exit 0; fi; bun -e 'const c = JSON.parse(await Bun.stdin.text()).tool_input?.command ?? \"\"; if (/^(bun (install|i)( --frozen-lockfile)?|bun run deps)$/.test(c.trim())) process.exit(0); console.error(\"The harness is not installed: run bun run deps first.\"); process.exit(2)' || exit 2 # harness-managed"
           }
         ]
       },
@@ -149,7 +155,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun -e 'const fs = require(\"node:fs\"); const d = process.env.CLAUDE_PROJECT_DIR ?? \".\"; if (!fs.existsSync(d + \"/node_modules/harness\")) { console.log(\"The harness is not installed: run bun install.\"); process.exit(0); } try { const m = JSON.parse(fs.readFileSync(d + \"/package.json\", \"utf8\")); const pin = (m.dependencies?.harness ?? m.devDependencies?.harness ?? \"\").match(/#([0-9a-f]{40})$/)?.[1]; const tag = fs.readFileSync(d + \"/node_modules/harness/.bun-tag\", \"utf8\").trim().match(/-([0-9a-f]{7,40})$/)?.[1]; if (pin && tag && !pin.startsWith(tag)) console.log(\"The installed harness is \" + tag + \", the pin \" + pin.slice(0, 7) + \": run bun install.\"); } catch {}' || true # harness-managed"
+            "command": "if [ \"$CLAUDE_CODE_REMOTE\" = true ]; then o=$(cd \"${CLAUDE_PROJECT_DIR:-.}\" && bun install --frozen-lockfile --ignore-scripts 2>&1) || { l=$(printf \"%s\" \"$o\" | tail -n 1); echo \"The harness cloud install failed${l:+: $l}\"; }; fi; bun -e 'const fs = require(\"node:fs\"); const d = process.env.CLAUDE_PROJECT_DIR ?? \".\"; if (!fs.existsSync(d + \"/node_modules/harness\")) { console.log(\"The harness is not installed: run bun run deps.\"); process.exit(0); } try { const m = JSON.parse(fs.readFileSync(d + \"/package.json\", \"utf8\")); const pin = (m.dependencies?.harness ?? m.devDependencies?.harness ?? \"\").match(/#([0-9a-f]{40})$/)?.[1]; const tag = fs.readFileSync(d + \"/node_modules/harness/.bun-tag\", \"utf8\").trim().match(/-([0-9a-f]{7,40})$/)?.[1]; if (pin && tag && !pin.startsWith(tag)) console.log(\"The installed harness is \" + tag + \", the pin \" + pin.slice(0, 7) + \": run bun run deps (bun install if package.json has uncommitted edits or bun.lock lacks the pin).\"); } catch {}' || true # harness-managed"
           }
         ]
       }
@@ -173,7 +179,56 @@
             "command": "g=\"$CLAUDE_PROJECT_DIR/node_modules/harness/bun/loop-guard.ts\"; if [ -f \"$g\" ]; then bun \"$g\"; fi # harness-managed"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "g=\"$CLAUDE_PROJECT_DIR/node_modules/harness/bun/flake-watch.ts\"; if [ -f \"$g\" ]; then bun \"$g\"; fi # harness-managed"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "g=\"$CLAUDE_PROJECT_DIR/node_modules/harness/bun/flake-watch.ts\"; if [ -f \"$g\" ]; then bun \"$g\"; fi # harness-managed"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "g=\"$CLAUDE_PROJECT_DIR/node_modules/harness/bun/transcript-archive.ts\"; if [ -f \"$g\" ]; then bun \"$g\"; fi # harness-managed",
+            "timeout": 60
+          }
+        ]
       }
     ]
+  },
+  "attribution": {
+    "pr": "",
+    "sessionUrl": false
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "cc-plugin-you-should-know@builtin": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail",
+        "ref": "v5.3.3"
+      },
+      "autoUpdate": false
+    }
   }
 }

@@ -6,7 +6,7 @@
       "name": "bun-react-template",
       "dependencies": {
         "bun-plugin-tailwind": "0.0.15",
-        "harness": "github:laidrivm/harness#fa6f4bf971e74e0cb11948e2b891df91948b3e70",
+        "harness": "github:laidrivm/harness#022196a8c8e2cd05536463f0b878191f6653f5d6",
         "nano": "10.1.4",
         "normalize.css": "8.0.1",
         "pouchdb-browser": "9.0.0",
@@ -135,7 +135,7 @@
 
     "gopd": ["gopd@1.2.0", "", {}, "sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg=="],
 
-    "harness": ["harness@github:laidrivm/harness#fa6f4bf", {}, "laidrivm-harness-fa6f4bf", "sha512-UNOvaM+0WjCNR6mvi+eeo5bSVpAgC6LQR/lif6GF0zMYf0pQgNOSd6BGx2gYyPbSQ/mZpQ22bL/JpRgQFKwUZw=="],
+    "harness": ["harness@github:laidrivm/harness#022196a", {}, "laidrivm-harness-022196a", "sha512-LBgqI5gDsmL3hKZjDwKi1+f/MzhOJTCKY+J7oQNMwDxSylZGEyUyTDONUE+Tto2u0I3AmoUQGkhCKk/bAPcvLQ=="],
 
     "has-symbols": ["has-symbols@1.1.0", "", {}, "sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ=="],
 
