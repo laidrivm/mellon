@@ -33,6 +33,8 @@ jobs:
             command: bun run test
           - name: e2e
             command: bun run test:e2e
+          - name: email-service
+            command: cd email-service && bun install --frozen-lockfile --ignore-scripts && bun run type-check && bun run test
 
     name: ${{ matrix.check.name }}
 
@@ -57,7 +59,10 @@ jobs:
         with:
           bun-version: latest
 
+      # The email service has its own lockfile and image. Root packages would
+      # satisfy imports it does not declare.
       - name: Install dependencies
+        if: matrix.check.name != 'email-service'
         run: bun install --frozen-lockfile
 
       - name: Setup CouchDB
