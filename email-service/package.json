@@ -13,7 +13,7 @@
     "@react-email/components": "^0.0.32",
     "@react-email/render": "^1.0.5",
     "react": "^19.3.1",
-    "resend": "^4.1.2"
+    "resend": "^6.49.0"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
