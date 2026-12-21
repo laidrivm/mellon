@@ -32,9 +32,7 @@
 
     // Faster subsequent checks
     "incremental": true,
-    "tsBuildInfoFile": ".tsbuildinfo",
-
-    "baseUrl": "."
+    "tsBuildInfoFile": ".tsbuildinfo"
   },
   "exclude": ["email-service", "node_modules", "dist"]
 }

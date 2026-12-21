@@ -41,7 +41,7 @@ export default function VerificationCode({
       <Head />
       <Body style={bodyStyle}>
         <Container style={containerStyle}>
-          <Heading>Mellon Email Verifiaction</Heading>
+          <Heading>Mellon Email Verification</Heading>
           <Text>Your code:</Text>
           <Text style={codeStyle}>{code}</Text>
           <Text>Valid for 10 minutes.</Text>
