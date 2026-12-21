@@ -27,10 +27,7 @@ export interface MasterPassword {
  * @type ConnectionState
  */
 export type ConnectionState =
-  | 'connecting'
-  | 'connected'
-  | 'local_only'
-  | 'offline'
+  'connecting' | 'connected' | 'local_only' | 'offline'
 
 /**
  * User status states
@@ -64,23 +61,14 @@ export interface UserCreationResponse extends ServiceResponse {
  * @type ButtonStyle
  */
 export type ButtonStyle =
-  | 'primary'
-  | 'secondary'
-  | 'inline'
-  | 'danger'
-  | 'ghost'
+  'primary' | 'secondary' | 'inline' | 'danger' | 'ghost'
 
 /**
  * Onboarding stages
  * @type OnboardingStage
  */
 export type OnboardingStage =
-  | 'secret'
-  | 'master'
-  | 'recovery'
-  | 'sign'
-  | 'code'
-  | 'finished'
+  'secret' | 'master' | 'recovery' | 'sign' | 'code' | 'finished'
 
 /**
  * Database names used in application

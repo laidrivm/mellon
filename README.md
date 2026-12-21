@@ -3,6 +3,7 @@
 A prototype of a local-first password manager. Built to support IAPMEI startup application №1561.
 
 Stack:
+
 - [Bun](https://bun.sh)
 - [Biome](https://biomejs.dev/)
 - [Simple Git Hooks](https://github.com/toplenboren/simple-git-hooks)
@@ -63,11 +64,13 @@ To build an image for local development:
 docker build . -t mellon
 ```
 or
+
 ```bash
 bun docker:build
 ```
 
 To run in a container:
+
 ```bash
 docker run -d \
   --name mellon-app \
@@ -76,6 +79,7 @@ docker run -d \
   mellon
 ```
 or
+
 ```bash
 bun docker:run
 ```
