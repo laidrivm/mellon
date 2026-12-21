@@ -87,6 +87,11 @@ export const test = base.extend<Fixtures>({
     await page.goto('/')
     await clearIndexedDb(page)
     await page.reload()
+    // Until its state loads the app shows the unlock form, whose Password
+    // field takes a fill meant for the secret form and then disappears.
+    await expect(
+      page.getByRole('heading', {name: 'Add a New Secret'})
+    ).toBeVisible()
     await use(page)
   },
   authenticatedPage: async ({clearedPage}, use) => {
