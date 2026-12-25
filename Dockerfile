@@ -35,5 +35,8 @@ USER bun
 
 EXPOSE 3000
 
-# Run the production server
-CMD ["bun", "run", "prod"]
+ENV NODE_ENV=production
+
+# Not `bun run prod`: a script's PATH starts at node_modules/.bin, where the
+# `bun` npm package has no binary, because --ignore-scripts skips its install.
+CMD ["bun", "dist/index.js"]
