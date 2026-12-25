@@ -29,6 +29,8 @@ test.describe('Onboarding Flow', () => {
     await expect(
       page.getByRole('heading', {name: 'Add a New Secret'})
     ).toBeVisible()
+    // Shown once the local id is stored; verifying before that omits userId.
+    await expect(page.getByText(/^ID \.\.\./)).toBeVisible({timeout: 10000})
     await page.getByPlaceholder('Secret Name').fill('Test Secret')
     await page.getByPlaceholder('Username').fill('user@test.com')
     await page.getByPlaceholder('Password').fill('Password123!')
