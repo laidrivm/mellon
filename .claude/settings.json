@@ -94,7 +94,10 @@
       "WebSearch",
       "mcp__claude-design__list_projects",
       "mcp__claude-design__list_files",
-      "mcp__claude-design__read_file"
+      "mcp__claude-design__read_file",
+      "Skill(code-review)",
+      "Bash(bun node_modules/harness/bun/notion-ask.ts *)",
+      "Bash(bun node_modules/harness/bun/work.ts *)"
     ]
   },
   "hooks": {
