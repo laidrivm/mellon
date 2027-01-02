@@ -113,17 +113,25 @@ entry, a hook or a CI check leaves this file the way it would leave
   `budget` green from GitHub Actions — a PR at or over the budget's cap
   passes `budget` only with `oversize: <reason>` in its body, and one that
   authors a proposal only by being split — and one approval,
-  which CodeRabbit gives once it has reviewed the latest commit and every
-  required thread is resolved; a push dismisses an approval given to an
-  earlier head. The user's admin bypass lifts all of it; an agent identity
-  has none. The bot resolves no thread itself: the thread of a finding
-  `/coderabbit` fixed is resolved by the session with
-  `bun bun/work.ts resolve`, once `finish` has pushed the fix (at once when
-  the fix was already on the head). A thread whose finding is dismissed is
-  resolved by the user, by hand on that thread.
-  `@coderabbitai resolve` resolves every one of the bot's threads, and it and
-  `@coderabbitai approve`, which a PR's author may post, approve without a
-  review of the head — so no agent posts either, nor any other comment as the
+  which CodeRabbit gives once it has reviewed the latest commit, rates its
+  Merge Risk Low or below and has no open thread of a Major or Critical
+  finding, or of one with no severity; a push dismisses an approval given to
+  an earlier head. Where its summary says `Automatic approval withheld`, act on
+  the reason below that heading. For an open thread, have it resolved as this
+  bullet says below. For the risk limit, fix the risk the **Merge Risk** line
+  explains and push, within the three rounds `review-toolkit.md` allows. Hand
+  the pull request to the user with the reason (unattended: card — hand it on
+  with the reason) where the rating stays above Low or none comes, and where
+  the pull request changes `reviews.auto_approvals`, which the bot never
+  approves. The user's admin
+  bypass lifts all of it; an agent identity has none. The bot resolves no
+  thread itself: the thread of a finding `/coderabbit` fixed is resolved by
+  the session with `bun bun/work.ts resolve`, once `finish` has pushed the fix
+  (at once when the fix was already on the head). A thread whose finding is
+  dismissed is resolved by the user, by hand on that thread.
+  `@coderabbitai resolve` and `@coderabbitai approve` each resolve every one
+  of the bot's threads and can approve the PR; from its author the bot
+  ignores both — so no agent posts either, nor any other comment as the
   user, but for the one `@coderabbitai review` that `finish` posts on a head
   CodeRabbit skipped or left without a run, under the user's standing
   permission (2026-10-31, widened to a head without a run 2026-11-03).

@@ -6,7 +6,7 @@
       "name": "bun-react-template",
       "dependencies": {
         "bun-plugin-tailwind": "0.1.2",
-        "harness": "github:laidrivm/harness#022196a8c8e2cd05536463f0b878191f6653f5d6",
+        "harness": "github:laidrivm/harness#86c15fd2e22733dc1a44db829d0a1afe1f096d17",
         "nano": "11.0.8",
         "normalize.css": "8.0.1",
         "pouchdb-browser": "9.0.0",
@@ -173,7 +173,7 @@
 
     "csstype": ["csstype@3.2.3", "", {}, "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ=="],
 
-    "harness": ["harness@github:laidrivm/harness#022196a", {}, "laidrivm-harness-022196a", "sha512-LBgqI5gDsmL3hKZjDwKi1+f/MzhOJTCKY+J7oQNMwDxSylZGEyUyTDONUE+Tto2u0I3AmoUQGkhCKk/bAPcvLQ=="],
+    "harness": ["harness@github:laidrivm/harness#86c15fd", {}, "laidrivm-harness-86c15fd", "sha512-Fghq2Mc8EVUrB1lI3rDOZdai+SqqQAhXHDp7IMSQYk5PkV7R20+AV7DjtIIaazJ4AE5U9+ETjdKVx25YU+X03g=="],
 
     "nano": ["nano@11.0.8", "", {}, "sha512-sOm7K74erwg4Vti32zdvz6YCg2aW9bfuL7BMQhPInARp2QEQroo+DXpC5dBLHKuBMjbfHPcyinX2fk/6RMBShg=="],
 

@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "bun-plugin-tailwind": "0.1.2",
-    "harness": "github:laidrivm/harness#022196a8c8e2cd05536463f0b878191f6653f5d6",
+    "harness": "github:laidrivm/harness#86c15fd2e22733dc1a44db829d0a1afe1f096d17",
     "nano": "11.0.8",
     "normalize.css": "8.0.1",
     "pouchdb-browser": "9.0.0",
