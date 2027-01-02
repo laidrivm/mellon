@@ -42,9 +42,9 @@
     "uuidv7": "1.2.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@playwright/test": "1.66.1",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/pouchdb": "6.4.2",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
